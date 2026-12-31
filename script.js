@@ -328,6 +328,84 @@
     $(".error-monthly-payment-message").text("");
   });
 
-  };    
+  };
   refinanceCalculatorSecond();
+})();
+
+// Error page shown when clicking "Talk to Our Specialist"
+(function() {
+  const $overlay = $("#errorPage");
+  if (!$overlay.length) return;
+
+  const $content = $overlay.find(".error-page-content");
+  const $title = $overlay.find("#errorPageTitle");
+  const $desc = $overlay.find("#errorPageDesc");
+  const $retry = $overlay.find("#errorRetry");
+  const $close = $overlay.find("#errorClose");
+  const defaultTitle = $title.text();
+  const defaultDesc = $desc.text();
+  let retryTimer = null;
+
+  function openErrorPage() {
+    clearTimeout(retryTimer);
+    $overlay.removeClass("is-retrying");
+    $content.removeClass("shake");
+    $title.text(defaultTitle);
+    $desc.text(defaultDesc);
+    $retry.prop("disabled", false).text("Try Again");
+    $("body").addClass("no-scroll");
+    $overlay.addClass("active").attr("aria-hidden", "false");
+    // Restart the entrance animation every time the page opens
+    $content.removeClass("animate-in");
+    void $content[0].offsetWidth;
+    $content.addClass("animate-in");
+    setTimeout(function() {
+      $retry.trigger("focus");
+    }, 350);
+  }
+
+  function closeErrorPage() {
+    clearTimeout(retryTimer);
+    $overlay.removeClass("active is-retrying").attr("aria-hidden", "true");
+    $("body").removeClass("no-scroll");
+  }
+
+  $(document).on("click", ".apply-btn", function(event) {
+    event.preventDefault();
+    openErrorPage();
+  });
+
+  $close.on("click", closeErrorPage);
+
+  $overlay.on("click", function(event) {
+    if (event.target === this) {
+      closeErrorPage();
+    }
+  });
+
+  $(document).on("keydown", function(event) {
+    if (event.key === "Escape" && $overlay.hasClass("active")) {
+      closeErrorPage();
+    }
+  });
+
+  $retry.on("click", function() {
+    if ($overlay.hasClass("is-retrying")) return;
+
+    $overlay.addClass("is-retrying");
+    $retry.prop("disabled", true).text("Reconnecting…");
+    $title.text("Reconnecting…");
+    $desc.text("Trying to reach a specialist, please wait a moment.");
+
+    retryTimer = setTimeout(function() {
+      $overlay.removeClass("is-retrying");
+      $retry.prop("disabled", false).text("Try Again");
+      $title.text(defaultTitle);
+      $desc.text("Still unable to connect. Please check your connection and try again.");
+      $content.addClass("shake");
+      setTimeout(function() {
+        $content.removeClass("shake");
+      }, 600);
+    }, 1600);
+  });
 })();
