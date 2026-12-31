@@ -100,6 +100,7 @@ Run the project
 |-----|--------|-------------|
 | 🏷️ `v1.0.0` | `232b789` | Initial calculator form |
 | 🏷️ `v1.1.0` | `f292572` | Calculation logic implemented |
+| 🏷️ `v1.2.0` | [latest release](https://github.com/razzsnwr5/refinance_calculator/releases/tag/v1.2.0) | Modern UI and animated 404 page |
 
 [View all releases](https://github.com/razzsnwr5/refinance_calculator/releases)
 
