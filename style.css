@@ -16,7 +16,6 @@
   --input-focus: #003862;
   --divider: #e2e8f0;
   --error-red: #dc2626;
-  --success-green: #059669;
   --text-dark: #1e293b;
   --text-muted: #64748b;
   --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
@@ -476,10 +475,6 @@ body {
   font-size: 22px;
   color: var(--primary-navy);
   line-height: 1.2;
-}
-
-.calc-right .info-right .info-value {
-  color: var(--success-green);
 }
 
 .calc-right .stage2 > div > h3 {
